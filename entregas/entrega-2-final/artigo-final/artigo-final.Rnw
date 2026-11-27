@@ -1,0 +1,470 @@
+% ==========================================================
+% ARTIGO FINAL
+% Teoria do Aprendizado Estatístico — Ciência de Dados
+% Fatec Baixada Santista – Rubens Lara
+% Equipe Shannon
+% R + knitr + abnTeX2 (layout do modelo do professor)
+% ==========================================================
+%
+% COMO COMPILAR
+%   1. Na raiz: Rscript entregas/entrega-2-final/artigo-final/entrega-2-banco.R
+%   2. Em entregas/entrega-2-final/artigo-final/:
+%      Rscript -e "knitr::knit2pdf('artigo-final.Rnw', bib_engine = 'bibtex')"
+% ==========================================================
+
+\documentclass[
+  article,
+  12pt,
+  oneside,
+  a4paper,
+  english,
+  brazil
+]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[alf]{abntex2cite}
+
+\hypersetup{hidelinks}
+
+\newcommand{\aviso}[1]{\par\noindent\fcolorbox{red}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \color{red}\small\textbf{Atenção:} #1}}\par\smallskip}
+
+% gráficos da EDA (consolidados-aulas), relativos a este .Rnw
+\newcommand{\graf}[1]{../../../consolidados-aulas/graficos/#1}
+
+% ----------------------------------------------------------
+% IDENTIFICAÇÃO
+% ----------------------------------------------------------
+\titulo{Previsão do tempo de operação no berço em Santos com floresta aleatória}
+\tituloestrangeiro{}
+\autor{Equipe Shannon}
+\local{Santos-SP}
+\data{\today}
+
+\newcommand{\nomecurso}{Tecnologia em Ciência de Dados}
+\newcommand{\nomedisciplina}{Teoria do Aprendizado Estatístico}
+\newcommand{\nomeprofessor}{Prof.\ Dr.\ João Paulo Ferreira de Mello}
+\newcommand{\repositorio}{teoriaaprendizadoestatistico}
+\newcommand{\integrantes}{%
+  Adriane da Costa Santos -- RA 0051352511040 \\
+  Danilo Prado de Lima Silva -- RA 0051352521019 \\
+  Victória Cabral Quintério -- RA 0051352521033%
+}
+
+\makeatletter
+\hypersetup{pdftitle={\@title}, pdfauthor={\@author}, pdflang={pt-BR}}
+\makeatother
+
+\begin{document}
+
+<<setup, include=FALSE>>=
+library(knitr)
+opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, comment = "",
+               fig.align = "center", fig.width = 5.2, fig.height = 3.6,
+               out.width = "0.58\\linewidth")
+options(OutDec = ",", digits = 4)
+@
+
+<<modelo, include=FALSE, error=FALSE>>=
+# =========================================================================
+#  O MODELO -- troque somente este bloco
+# =========================================================================
+# Banco limpo (Santos 2024): entrega-2-banco.R
+# Resposta: log.t3 = log(1 + TOperacao), horas de operacao no berco
+# Preditores: peso, TEU, partidas (em log) + natureza, navegacao, terminal, mes
+# Modelo: floresta aleatoria (melhor placar do funil das aulas 09-11)
+
+dados    <- read.csv("entrega-2-escalas.csv")
+resposta <- "log.t3"
+fora     <- character(0)
+ajusta   <- function(d) {
+  set.seed(1)
+  randomForest::randomForest(log.t3 ~ ., data = d, mtry = 3, ntree = 500,
+                             importance = TRUE)
+}
+# =========================================================================
+@
+
+<<calculos, include=FALSE, error=FALSE>>=
+# ---- daqui para baixo, nada precisa ser trocado -------------------------
+tex <- function(x) {                       # texto vindo dos dados -> LaTeX
+  x <- gsub("\\\\", "\001", as.character(x))
+  x <- gsub("([&%$#_{}])", "\\\\\\1", x)
+  x <- gsub("~", "\\\\textasciitilde{}", x)
+  x <- gsub("\\^", "\\\\textasciicircum{}", x)
+  gsub("\001", "\\\\textbackslash{}", x)
+}
+
+# --- o banco do modelo -----------------------------------------------------
+if (!resposta %in% names(dados))
+  stop("A coluna '", resposta, "' nao esta no banco. Confira 'resposta' no bloco modelo.")
+fora_errada  <- setdiff(fora, names(dados))
+fora         <- intersect(fora, names(dados))
+usa_exemplo  <- identical(dados, iris)
+quantitativa <- is.numeric(dados[[resposta]]) && length(unique(na.omit(dados[[resposta]]))) > 2
+dm <- dados[, setdiff(names(dados), fora), drop = FALSE]
+dm[] <- lapply(dm, function(v) if (is.character(v) || is.logical(v)) factor(v) else v)
+if (!quantitativa) dm[[resposta]] <- factor(dm[[resposta]])
+dm <- na.omit(dm)
+
+# --- o modelo no banco inteiro ---------------------------------------------
+falha  <- NULL
+modelo <- tryCatch(ajusta(dm), error = function(e) { falha <<- conditionMessage(e); NULL })
+
+# --- o relatorio do modelo (item 4 do bloco modelo) ------------------------
+relatorio <- function(m) {
+  op <- options(OutDec = ".", width = 80)   # o relatorio sai como no console do R
+  on.exit(options(op))
+  if (is.null(m)) {
+    cat("O modelo nao rodou: veja o aviso no topo da primeira pagina.\n")
+  } else if (inherits(m, "randomForest")) {
+    print(m)
+    cat("Importancia dos preditores:\n"); print(round(randomForest::importance(m), 3))
+  } else if (inherits(m, "rpart")) {
+    print(m, digits = 3)
+  } else if (inherits(m, "cv.glmnet")) {
+    cat("lambda escolhido pela validacao cruzada:", signif(m$lambda.min, 3), "\n\n")
+    print(coef(m, s = "lambda.min"))
+  } else print(summary(m))
+}
+
+# --- os avisos do topo da primeira pagina ----------------------------------
+avisos <- paste(c(
+  if (usa_exemplo) "\\aviso{o bloco \\texttt{modelo} ainda usa o exemplo (\\texttt{iris}).}",
+  if (!is.null(falha)) paste0("\\aviso{o modelo n\\~ao rodou. Mensagem do R: \\texttt{", tex(falha), "}}"),
+  if (length(fora_errada) > 0) paste0("\\aviso{em \\texttt{fora} h\\'a colunas que n\\~ao est\\~ao no banco: ",
+                                     paste0("\\texttt{", tex(fora_errada), "}", collapse = ", "), ".}")),
+  collapse = "\n")
+@
+
+<<aux, include=FALSE>>=
+n.obs  <- nrow(dm)
+p.pred <- ncol(dm) - 1
+oob.mse <- if (!is.null(modelo)) tail(modelo$mse, 1) else NA
+pct.var <- if (!is.null(modelo)) 100 * modelo$rsq[length(modelo$rsq)] else NA
+imp.ord <- if (!is.null(modelo)) {
+  v <- randomForest::importance(modelo, type = 1)[, 1]
+  names(sort(v, decreasing = TRUE))
+} else character(0)
+imp1 <- if (length(imp.ord)) imp.ord[1] else "NA"
+imp2 <- if (length(imp.ord) > 1) imp.ord[2] else "NA"
+imp3 <- if (length(imp.ord) > 2) imp.ord[3] else "NA"
+f1 <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = ".")
+f0 <- function(x) formatC(x, format = "d", big.mark = ".")
+@
+
+\selectlanguage{brazil}
+\frenchspacing
+
+\begin{center}
+  {\Large\bfseries \imprimirtitulo\par}
+  \vspace{0.8em}
+  {\large \imprimirautor\par}
+  \vspace{0.6em}
+  \small
+  Fatec Baixada Santista -- Rubens Lara \\
+  \nomecurso{} \quad|\quad \nomedisciplina{} \\
+  \nomeprofessor{} \\[0.4em]
+  \integrantes \\[0.4em]
+  Repositório: \texttt{\repositorio} \quad|\quad \imprimirlocal, \imprimirdata
+\end{center}
+
+\Sexpr{avisos}
+
+\begin{resumoumacoluna}
+Este artigo apresenta o modelo final do projeto da Equipe Shannon para prever,
+no momento da programação, quantas horas um navio vai operar no berço do Porto
+de Santos (T3~=~\texttt{TOperacao}). A partir do Estatístico Aquaviário da
+ANTAQ \cite{antaq2025}, exploramos o banco (dump local $\approx 4{,}6$~GB),
+escolhemos o complexo Santos em 2024 e montamos $n=\Sexpr{f0(n.obs)}$ escalas
+limpas. A exploração mostrou regime próprio (T3 mediano $\approx 30$~h versus
+$\approx 23$~h no restante do Sudeste), cronômetro T1--T4 com fila e operação
+longas, e relação física entre carga e tempo. No funil da disciplina,
+comparamos reta, GAM, árvore e floresta; o modelo escolhido é a floresta
+aleatória \cite{breiman2001,liaw2002} sobre $\log(1+\mathrm{T3})$. O erro
+\emph{out-of-bag} ficou em $\Sexpr{f1(oob.mse, 4)}$
+($\Sexpr{f1(pct.var, 1)}\%$ da variância na escala log), liderado em importância
+por \texttt{\Sexpr{imp1}}.
+
+\vspace{\onelineskip}
+\noindent\textbf{Palavras-chave}: floresta aleatória; tempo de operação; Porto de Santos; ANTAQ; análise exploratória; aprendizado estatístico.
+\end{resumoumacoluna}
+
+\textual
+
+% ==========================================================================
+\section{Introdução}
+% ==========================================================================
+
+A programação de berços depende de uma estimativa do tempo de operação no
+cais: cada hora a mais altera fila, ocupação e custo logístico
+\cite{notteboom2004,unctad2024}. No Porto de Santos --- maior complexo da
+América Latina e referência da Baixada Santista --- a pergunta da Entrega~1
+foi: quando um navio é programado para atracar, quantas horas ele vai operar
+no berço?
+
+Ao longo do semestre percorremos o funil da disciplina Teoria do Aprendizado
+Estatístico (Fatec Rubens Lara): dicionário e exploração dos microdados da
+ANTAQ \cite{antaq2025}, regressão, validação, suavização, splines/GAM, árvores
+e floresta aleatória \cite{james2021,breiman2001}. Este artigo documenta o
+\textbf{modelo final} --- a floresta --- sem perder o que a análise descobriu
+antes de modelar.
+
+O texto segue a estrutura do modelo da disciplina. A Seção~2 descreve os
+dados, a escolha de Santos e a exploração (ampla e segmentada). A Seção~3
+formula a pergunta e justifica a floresta. A Seção~4 apresenta o relatório, o
+placar do funil e o que os achados da EDA confirmam. A Seção~5 discute limites;
+a Seção~6 conclui.
+
+% ==========================================================================
+\section{Os dados}
+% ==========================================================================
+
+\subsection{Fonte, recorte e por que Santos}
+
+A fonte é o Estatístico Aquaviário da ANTAQ \cite{antaq2025,antaqManual}:
+atracações, tempos e carga (dump local 2021--2025, $\approx 4{,}6$~GB). O
+recorte --- alinhado à Entrega~1 --- é complexo \textbf{Santos}, ano
+\textbf{2024}, operação de \emph{movimentação da carga}, peso bruto positivo e
+T3 até o percentil~99 (cerca de 173~h). O banco limpo tem
+$n=\Sexpr{f0(n.obs)}$ escalas e $p=\Sexpr{f0(p.pred)}$ preditores; a unidade é
+a \textbf{escala}.
+
+Misturar o Brasil inteiro misturaria regimes distintos e quebraria a ideia de
+observações no mesmo processo gerador. Em 2024, o T3 mediano em Santos ficou
+em torno de 30~h, contra cerca de 23~h no restante do Sudeste
+(Figura~\ref{fig:santos-sudeste}): Santos não é um ponto no mapa --- é um
+regime de operação, com forte presença de longo curso e perfil exportador em
+toneladas \cite{unctad2024}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\linewidth]{\graf{02a/10-santos-vs-sudeste-t3.png}}
+\caption{Densidade do T3: Santos versus restante do Sudeste (2024).}
+\label{fig:santos-sudeste}
+\end{figure}
+
+\subsection{O cronômetro T1--T4}
+
+Os tempos da ANTAQ formam um cronômetro: T1 (espera para atracar), T2 (atracado
+sem operar), T3 (operação), T4 (espera para desatracar); TA e TE agregam tempo
+no berço e estadia \cite{antaqManual}. Em Santos (carga 2024), as medianas
+mostram T1~$\approx 28$~h e T3~$\approx 30$~h como vilões do atraso; T2 e T4
+são curtos --- transição, não o miolo do problema
+(Figuras~\ref{fig:medianas} e~\ref{fig:quatro}). T2 tem cerca de 12\% de
+faltantes: não imputamos com média global. A resposta $Y$ do projeto é só o
+\textbf{T3}, o tempo que a programação precisa estimar \emph{antes} da
+atracação.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.58\linewidth]{\graf{02b/04-medianas-tempos.png}}
+\caption{Medianas dos tempos T1--T4, TA e TE em Santos (carga, 2024).}
+\label{fig:medianas}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.58\linewidth]{\graf{02b/03-quatro-tempos-boxplot.png}}
+\caption{Distribuição dos quatro tempos: T1 e T3 dominam a cauda.}
+\label{fig:quatro}
+\end{figure}
+
+\subsection{Exploração ampla e segmentada}
+
+A EDA ampla mostrou T3 nacional bem assimétrico (média $\gg$ mediana) e
+diferenças claras entre regiões: contagem de escalas não coincide com
+tonelagem, e Interior/Norte não se comportam como o Sudeste de longo curso.
+Por isso o funil ``Brasil $\to$ Santos'' veio antes de qualquer fórmula.
+
+Na EDA segmentada, o T3 muda com o tipo de navegação
+(Figura~\ref{fig:nav}); poucos berços concentram escalas; o mês entra como
+fator (sazonalidade comercial, não hidrológica); e a fila (T1) oscila ao longo
+do ano. Mais peso e mais TEU tendem a mais T3 --- relação física que aparece
+melhor em escala log. Conclusão operacional: \textbf{fila $\neq$ operação};
+são histórias longas e distintas.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.58\linewidth]{\graf{02b/02-t3-por-navegacao.png}}
+\caption{T3 por tipo de navegação em Santos: a média única esconde o mix.}
+\label{fig:nav}
+\end{figure}
+
+\subsection{O que entra e o que fica fora}
+
+Para estabilizar a assimetria, usamos $Y=\log(1+\mathrm{T3})$; peso, TEU e
+partidas entram em $\log(1+x)$. Entram no modelo só o que se conhece na
+programação: \texttt{log.peso}, \texttt{log.teu}, \texttt{log.part}, natureza,
+navegação, terminal (dez mais frequentes + ``outros'') e mês. Ficam de fora
+identificadores e qualquer coluna que \emph{vaze} a resposta: T1, T2, T4, TA,
+TE e duração calculada pelas datas da operação. Usar fila ou estadia como
+preditor de T3 seria ``cola'' \cite{james2021,wooldridge2013}.
+
+% ==========================================================================
+\section{A pergunta e o modelo}
+% ==========================================================================
+
+\subsection{A pergunta}
+
+A tarefa é \textbf{regressão preditiva}: estimar as horas de operação no berço
+(T3) quando o navio ainda está sendo programado. Trabalhamos em
+$\log(1+\mathrm{T3})$; o erro principal no ajuste é o MSE (e o OOB da
+floresta). Em horas, na Entrega~1, a média sozinha fazia cerca de 33--34~h de
+RMSE e o MQO linear com preditores de carga, cerca de 24--27~h --- linha de
+base honesta do funil \cite{james2021}.
+
+\subsection{O modelo escolhido}
+
+No funil comparamos média, MQO, GAM com splines, árvore podada e floresta.
+Escolhemos a \textbf{floresta aleatória} \cite{breiman2001,liaw2002} com
+\texttt{mtry}${}=3$, 500 árvores, \texttt{set.seed(1)} e importância por
+permutação, implementada em R \cite{rCore2024}. Motivos alinhados à
+exploração:
+
+\begin{itemize}
+  \item aceita fatores (\texttt{navegacao}, \texttt{terminal}, \ldots) sem
+        dummies à mão --- e a EDA mostrou que navegação e berço importam;
+  \item captura interações carga~$\times$~contexto, que o GAM aditivo não
+        modela por construção \cite{hastie2009};
+  \item o erro OOB valida sem sortear um teste à parte;
+  \item no placar, a floresta obteve o menor MSE na escala log.
+\end{itemize}
+
+A árvore única já ganhava do GAM, mas é instável; o \emph{bagging} e o sorteio
+de preditores em cada nó reduzem essa variância
+\cite{breiman1996,james2021}. O ajuste reproduzível está no bloco knitr
+\texttt{modelo}; o banco limpo vem de \texttt{entrega-2-banco.R}.
+
+% ==========================================================================
+\section{Resultados}
+% ==========================================================================
+
+O ajuste no banco inteiro devolve o relatório abaixo (console do R): número de
+árvores, $m$, erro OOB e importância.
+
+{\footnotesize
+<<relatorio>>=
+relatorio(modelo)
+@
+}
+
+Em síntese: MSE OOB $=\Sexpr{f1(oob.mse, 4)}$
+($\Sexpr{f1(pct.var, 1)}\%$ da variância na escala log). O preditor mais
+importante por permutação é \texttt{\Sexpr{imp1}}, seguido de
+\texttt{\Sexpr{imp2}} e \texttt{\Sexpr{imp3}}.
+
+A Tabela~\ref{tab:placar} resume o placar do funil. A floresta reduz o erro da
+média em cerca de 71\% e supera GAM e árvore isolada --- coerente com o salto
+já visto em horas na Entrega~1.
+
+\begin{table}[ht]
+\centering
+\caption{Placar do funil: MSE na escala $\log(1+\mathrm{T3})$ (Santos 2024).}
+\label{tab:placar}
+\begin{tabular}{lr}
+\toprule
+Modelo & MSE \\
+\midrule
+Média (baseline)     & 0,624 \\
+MQO linear            & 0,302 \\
+GAM (splines)         & 0,267 \\
+Árvore podada         & 0,228 \\
+Floresta aleatória    & 0,182 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Figura~\ref{fig:peso-t3} recupera o achado físico da exploração: mais carga
+associa-se a mais tempo de operação. A Figura~\ref{fig:fig-imp} mostra que a
+floresta usa peso \emph{e} contexto (navegação, terminal, partidas, TEU) ---
+o mesmo mapa que a EDA desenhou com berços concentrados e T3 distinto por
+navegação.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.58\linewidth]{\graf{02a/09-santos-peso-vs-t3.png}}
+\caption{Peso bruto versus T3 em Santos: a física que o modelo precisa respeitar.}
+\label{fig:peso-t3}
+\end{figure}
+
+<<fig-imp, fig.cap="Importância por permutação (\\%IncMSE) na floresta aleatória.", fig.lp="fig:", fig.pos="ht">>=
+if (!is.null(modelo)) {
+  op <- par(mar = c(5, 8, 2, 1))
+  randomForest::varImpPlot(modelo, type = 1, main = "")
+  par(op)
+}
+@
+
+Quatro descobertas da análise que o modelo confirma:
+
+\begin{enumerate}
+  \item \textbf{Santos tem regime próprio} (Figura~\ref{fig:santos-sudeste}):
+        não misturar o Brasil inteiro \cite{antaq2025,unctad2024}.
+  \item \textbf{Fila $\neq$ operação} (Figuras~\ref{fig:medianas}
+        e~\ref{fig:quatro}): T1 e T3 são longos, mas só T3 é $Y$; T1 fora do
+        $X$ evita vazamento.
+  \item \textbf{Navegação e carga segmentam o tempo}
+        (Figuras~\ref{fig:nav} e~\ref{fig:peso-t3}): a média única esconde o
+        mix.
+  \item \textbf{Interações batem a reta e o GAM}: o salto MQO~$\to$~árvore
+        $\to$~floresta mostra ganho de carga~$\times$~contexto, não só de
+        suavidade univariada \cite{breiman2001,james2021}.
+\end{enumerate}
+
+% ==========================================================================
+\section{Discussão}
+% ==========================================================================
+
+\textbf{Ganho preditivo.} Em relação à média e ao MQO, a floresta corta o erro
+na escala em que treinamos. O ganho sobre o GAM vem sobretudo dos fatores e
+das interações que a EDA já apontava \cite{hastie2009}.
+
+\textbf{Importância não é causa.} Embaralhar \texttt{log.peso} piora o OOB;
+isso não prova causalidade, só uso preditivo da coluna
+\cite{james2021,wooldridge2013}.
+
+\textbf{Uso operacional.} A previsão apoia a programação (ordem de grandeza do
+berço), não é compromisso contratual: a cauda de T3 continua larga e faltam
+clima, greve e equipamento no banco \cite{notteboom2004}. O OOB também não
+substitui um teste temporal estrito.
+
+A Aula~12 apontou perfis pouco-TEU / muito-TEU com T3 médio distinto;
+segmentar a floresta por perfil fica como próximo passo.
+
+% ==========================================================================
+\section{Conclusão}
+% ==========================================================================
+
+Para a pergunta ``quantas horas o navio vai operar no berço em Santos?'', a
+Equipe Shannon leva a floresta aleatória como modelo final: melhor placar do
+funil (MSE OOB $\approx\Sexpr{f1(oob.mse, 3)}$), importância alinhada ao que
+a exploração mostrou e validação embutida via erro \emph{out-of-bag}.
+
+O caminho até esse número importa tanto quanto o algoritmo. Escolher o
+Estatístico Aquaviário da ANTAQ, focar em Santos~2024 (regime próprio frente
+ao Sudeste), ler o cronômetro T1--T4, separar fila de operação e excluir
+colunas que vazam a resposta foram decisões que tornaram a previsão honesta.
+A EDA ampla e segmentada --- navegação, berços, sazonalidade e a relação
+carga--tempo --- explicou por que fatores e interações batem a reta e o GAM.
+
+Na prática, a floresta oferece uma ordem de grandeza útil à programação do
+berço, sem substituir o olhar operacional nem fechar compromisso contratual
+sobre a cauda longa do T3. Como próximo passo, segmentar o ajuste por perfil
+de TEU (pouco versus muito), sugerido pela análise não supervisionada, pode
+afinar ainda mais o erro. O artigo fecha o ciclo da disciplina de forma
+reproduzível no repositório \texttt{\repositorio}, com código em R e banco
+limpo anexado.
+
+\clearpage
+\postextual
+\bibliography{referencias}
+
+\end{document}

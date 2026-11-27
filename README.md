@@ -74,8 +74,10 @@ ele vai operar no berço? (T3 = `TOperacao`)
 | Entrega 2 | floresta aleatória, OOB MSE ≈ **0,182** (escala log) |
 | Funil (MSE log) | base 0,624 → MQO 0,302 → GAM 0,267 → árvore 0,228 → **RF 0,182** |
 
-Apresentação final: [`entregas/apresentacao-final/apresentacao-final-shannon.pptx`](entregas/apresentacao-final/apresentacao-final-shannon.pptx)
-(gerar com `python entregas/apresentacao-final/gerar-apresentacao.py`).
+Artigo final (até 10 p., floresta aleatória): [`entregas/entrega-2-final/artigo-final/artigo-final.pdf`](entregas/entrega-2-final/artigo-final/artigo-final.pdf).
+
+Apresentação final: [`entregas/entrega-2-final/apresentacao-final/apresentacao-final-shannon.pptx`](entregas/entrega-2-final/apresentacao-final/apresentacao-final-shannon.pptx)
+(gerar com `python entregas/entrega-2-final/apresentacao-final/gerar-apresentacao.py`).
 
 ---
 
@@ -107,11 +109,11 @@ Mesmo padrão do Projeto Integrador III (mesmo professor e equipe).
 │   └── aula05b_parteD_consolidado.md
 ├── materiais-tutora/             # GUIA_ESTUDO_*.md
 ├── entregas/                     # tudo das entregas avaliadas
-│   ├── entrega-1/
-│   ├── entrega-2/                # artigo final (RF)
-│   └── apresentacao-final/       # PPTX final + script gerador
-│       ├── gerar-apresentacao.py
-│       └── apresentacao-final-shannon.pptx
+│   ├── entrega-1-parcial/        # Entrega 1 (pergunta + lm)
+│   └── entrega-2-final/          # artigo + apresentação finais
+│       ├── artigo-final/         # Rnw/PDF (RF, até 10 p.)
+│       ├── apresentacao-final/   # PPTX + script gerador
+│       └── modelo-professor/     # template abnTeX2 + PDF de estrutura
 ├── materiais-aulas/              # PDFs das aulas
 └── to-delete-trash/              # layout antigo
 ```
@@ -123,8 +125,9 @@ Mesmo padrão do Projeto Integrador III (mesmo professor e equipe).
 | `consolidados-aulas` | Relatórios técnicos das atividades (grupo) |
 | `consolidados-tutora` | Diários Colab: teoria (Danilo) + Parte D (grupo) |
 | `materiais-tutora` | Guias `GUIA_ESTUDO_*.md` |
-| `entregas` | Entregas avaliadas, artigo final e apresentação |
-| `entregas/apresentacao-final` | PPTX final do projeto + script gerador |
+| `entregas` | Entregas avaliadas (parcial + final) |
+| `entregas/entrega-1-parcial` | Entrega 1: pergunta e `lm` |
+| `entregas/entrega-2-final` | Artigo acadêmico (RF) + apresentação final |
 | `materiais-aulas` | Slides/PDFs |
 | `to-delete-trash` | Layout antigo - pode apagar depois de conferir |
 
@@ -157,11 +160,11 @@ Guias Colab: [`materiais-tutora/`](materiais-tutora/) · diários: [`consolidado
 
 | Entrega | Documento | Script | Prazo |
 |---|---|---|---|
-| 1 - A pergunta | [entrega-1-pergunta.pdf](entregas/entrega-1/entrega-1-pergunta.pdf) ([.Rnw](entregas/entrega-1/entrega-1-pergunta.Rnw)) | [entrega-1-pergunta.R](entregas/entrega-1/entrega-1-pergunta.R) | 09/10 |
-| 2 - Artigo final | [artigo-final.pdf](entregas/entrega-2/artigo-final.pdf) ([.Rnw](entregas/entrega-2/artigo-final.Rnw)) | [entrega-2-banco.R](entregas/entrega-2/entrega-2-banco.R) | - |
-| Apresentação final | [apresentacao-final-shannon.pptx](entregas/apresentacao-final/apresentacao-final-shannon.pptx) | [gerar-apresentacao.py](entregas/apresentacao-final/gerar-apresentacao.py) | - |
+| 1 - A pergunta | [entrega-1-pergunta.pdf](entregas/entrega-1-parcial/entrega-1-pergunta.pdf) ([.Rnw](entregas/entrega-1-parcial/entrega-1-pergunta.Rnw)) | [entrega-1-pergunta.R](entregas/entrega-1-parcial/entrega-1-pergunta.R) | 09/10 |
+| 2 - Artigo final | [artigo-final.pdf](entregas/entrega-2-final/artigo-final/artigo-final.pdf) ([.Rnw](entregas/entrega-2-final/artigo-final/artigo-final.Rnw)) | [entrega-2-banco.R](entregas/entrega-2-final/artigo-final/entrega-2-banco.R) | - |
+| Apresentação final | [apresentacao-final-shannon.pptx](entregas/entrega-2-final/apresentacao-final/apresentacao-final-shannon.pptx) | [gerar-apresentacao.py](entregas/entrega-2-final/apresentacao-final/gerar-apresentacao.py) | - |
 
-Pergunta escolhida: *quando um navio é programado para atracar em Santos, quantas horas ele vai operar no berço?* Regressão preditiva de T3. Entrega 1: RMSE do `lm` 23,7 h contra 32,8 h da média. Entrega 2: floresta aleatória (OOB MSE ≈ 0,182 na escala log).
+Pergunta escolhida: *quando um navio é programado para atracar em Santos, quantas horas ele vai operar no berço?* Regressão preditiva de T3. Entrega 1: RMSE do `lm` 23,7 h contra 32,8 h da média. Entrega 2: artigo acadêmico (até 10 páginas) com floresta aleatória (OOB MSE ≈ 0,182 na escala log), foco em metodologia e resultados; referências em ABNT alfabética.
 
 ---
 
@@ -189,16 +192,16 @@ Rscript estrutura/codigos/aula05b-poisson.R
 Para compilar a Entrega 1 (precisa de knitr e de um LaTeX com abntex2; o TinyTeX instala o que faltar):
 
 ```bash
-Rscript entregas/entrega-1/entrega-1-pergunta.R
-cd entregas/entrega-1
+Rscript entregas/entrega-1-parcial/entrega-1-pergunta.R
+cd entregas/entrega-1-parcial
 Rscript -e "knitr::knit2pdf('entrega-1-pergunta.Rnw', bib_engine = 'bibtex')"
 ```
 
 Para compilar a Entrega 2 (artigo final; pacote `randomForest`):
 
 ```bash
-Rscript entregas/entrega-2/entrega-2-banco.R
-cd entregas/entrega-2
+Rscript entregas/entrega-2-final/artigo-final/entrega-2-banco.R
+cd entregas/entrega-2-final/artigo-final
 Rscript -e "knitr::knit2pdf('artigo-final.Rnw', bib_engine = 'bibtex')"
 ```
 

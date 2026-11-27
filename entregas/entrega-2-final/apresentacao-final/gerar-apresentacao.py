@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Gera a apresentacao final do projeto Team Shannon (TAE).
-Na raiz: python entregas/apresentacao-final/gerar-apresentacao.py
+Na raiz: python entregas/entrega-2-final/apresentacao-final/gerar-apresentacao.py
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN
 from pptx.util import Inches, Pt
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent / "apresentacao-final-shannon.pptx"
 GRAF = ROOT / "consolidados-aulas" / "graficos"
 
