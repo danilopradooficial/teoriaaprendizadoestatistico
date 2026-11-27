@@ -1,15 +1,15 @@
-# Atividade 10 - Árvores de decisão e random forest
+﻿# Atividade 10 - Árvores de decisão e random forest
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 11**
 
 Continua a [09](09-splines-modelos-aditivos.md): o GAM soma curvas suaves e
 supõe **aditividade**. A
-[Aula 11](../materiais-aulas/Aula%2011%20-%20Árvores%20de%20Decisão%20e%20Random%20Forest.PDF)
+[Aula 11](../../conteudos/conteudos-aulas/Aula%2011%20-%20Árvores%20de%20Decisão%20e%20Random%20Forest.PDF)
 relaxa isso: a árvore faz perguntas sim/não e a próxima pergunta pode
 depender da anterior - interação "de graça".
 
-Script: [`10-arvores-random-forest.R`](../estrutura/codigos/10-arvores-random-forest.R).
-Números: [`10-numeros.txt`](../estrutura/codigos/10-numeros.txt).
+Script: [`10-arvores-random-forest.R`](../../estrutura/codigos/10-arvores-random-forest.R).
+Números: [`10-numeros.txt`](../../estrutura/codigos/10-numeros.txt).
 Pacotes: R base (`data.table` na leitura), `rpart` e `randomForest` (exceções
 do laboratório, no mesmo espírito do `mgcv` na 09).
 

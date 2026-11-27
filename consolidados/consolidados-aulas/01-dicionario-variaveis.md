@@ -1,4 +1,4 @@
-
+﻿
 
 # Atividade 01 - Dados e Variáveis
 
@@ -35,15 +35,15 @@ Para cada variável, a Aula 02 pede duas perguntas que não se misturam:
 
 ## Material de referência
 
-- [Aula 02 - Dados e Variáveis](../materiais-aulas/Aula%2002%20-%20Dados%20e%20Variáveis.PDF)
-- [Aula 01 - Introdução ao Aprendizado Estatístico](../materiais-aulas/Aula%2001%20-%20Introdução%20ao%20Aprendizado%20Estatístico.PDF)
+- [Aula 02 - Dados e Variáveis](../../conteudos/conteudos-aulas/Aula%2002%20-%20Dados%20e%20Variáveis.PDF)
+- [Aula 01 - Introdução ao Aprendizado Estatístico](../../conteudos/conteudos-aulas/Aula%2001%20-%20Introdução%20ao%20Aprendizado%20Estatístico.PDF)
 - [README da disciplina](../readme.md)
 
 O banco em si (`estrutura/dataset/`) fica só na máquina local
 e não entra no GitHub.
 
 Script da tipagem (laboratório da Aula 02):
-[`01-dicionario-variaveis.R`](../estrutura/codigos/01-dicionario-variaveis.R).
+[`01-dicionario-variaveis.R`](../../estrutura/codigos/01-dicionario-variaveis.R).
 
 ---
 
@@ -150,7 +150,7 @@ Há **várias tabelas fato**. O n muda com a unidade:
 
 ## 3. Receita de tipagem em R (laboratório da Aula 02)
 
-O script [`01-dicionario-variaveis.R`](../estrutura/codigos/01-dicionario-variaveis.R)
+O script [`01-dicionario-variaveis.R`](../../estrutura/codigos/01-dicionario-variaveis.R)
 aplica esta receita em Santos/Brasil 2024 (`Atracacao` + `TemposAtracacao`)
 e grava as classes em `estrutura/codigos/01-numeros.txt`.
 
@@ -637,7 +637,7 @@ O dataset da ANTAQ **não** é um *toy dataset*. É um problema real, relacional
 - **definição operacional do alvo** (o que a ANTAQ chama de “movimentação” não é a soma crua de toneladas);
 - **custo computacional** (a tabela de carga conteinerizada tem da ordem de 13-15 milhões de linhas **por ano**).
 
-O material teórico permanece em `materiais-aulas/` (Aula 01: introdução ao aprendizado estatístico; Aula 02: dados e variáveis - tipos, escalas de medida, unidade amostral). Os microdados, em `estrutura/dataset/` (pasta local, fora do Git). A Aula 02 é o pré-requisito direto deste dicionário: cada tabela da ANTAQ mistura numéricas (toneladas, TEU, horas), categóricas de baixa cardinalidade (natureza, sentido, flags) e categóricas de altíssima cardinalidade (porto, NCM, berço).
+O material teórico permanece em `conteudos/conteudos-aulas/` (Aula 01: introdução ao aprendizado estatístico; Aula 02: dados e variáveis - tipos, escalas de medida, unidade amostral). Os microdados, em `estrutura/dataset/` (pasta local, fora do Git). A Aula 02 é o pré-requisito direto deste dicionário: cada tabela da ANTAQ mistura numéricas (toneladas, TEU, horas), categóricas de baixa cardinalidade (natureza, sentido, flags) e categóricas de altíssima cardinalidade (porto, NCM, berço).
 
 ---
 
@@ -690,7 +690,7 @@ TeoriaAprendizadoEstatistico/
 │   │       └── modelo_dados.png
 │   └── codigos/
 ├── consolidados/
-└── materiais-aulas/
+└── conteudos/conteudos-aulas/
 ```
 
 
@@ -1558,7 +1558,7 @@ TeoriaAprendizadoEstatistico/
 │   │   ├── 2021/ … 2025/
 │   └── codigos/
 ├── consolidados/
-└── materiais-aulas/
+└── conteudos/conteudos-aulas/
     ├── Aula 01 - Introdução ao Aprendizado Estatístico.PDF
     ├── Aula 02 - Dados e Variáveis.PDF
     ├── Aula 03 - Análise Exploratória e Variáveis Aleatórias.PDF
@@ -1566,9 +1566,9 @@ TeoriaAprendizadoEstatistico/
     └── Aula 05 - Classificação e Regressão Logística.PDF
 ```
 
-Total aproximado: **79 arquivos** de dados (fatos + dimensões + metadados + diagrama), **≈ 4,61 GB**, além dos PDFs em `materiais-aulas/`.
+Total aproximado: **79 arquivos** de dados (fatos + dimensões + metadados + diagrama), **≈ 4,61 GB**, além dos PDFs em `conteudos/conteudos-aulas/`.
 
-`materiais-aulas/` contém os PDFs da disciplina já disponibilizados (Aulas 01, 02 e 03) e deve receber os roteiros seguintes ao longo do semestre. Use a Aula 02 para classificar cada coluna deste dataset (quantitativa contínua, discreta, qualitativa ordinal/nominal, identificador) **antes** de escolher o modelo.
+`conteudos/conteudos-aulas/` contém os PDFs da disciplina já disponibilizados (Aulas 01, 02 e 03) e deve receber os roteiros seguintes ao longo do semestre. Use a Aula 02 para classificar cada coluna deste dataset (quantitativa contínua, discreta, qualitativa ordinal/nominal, identificador) **antes** de escolher o modelo.
 
 ---
 

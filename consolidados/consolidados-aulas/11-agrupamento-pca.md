@@ -1,15 +1,15 @@
-# Atividade 11 - Agrupamento e componentes principais
+﻿# Atividade 11 - Agrupamento e componentes principais
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 12**
 
 Continua a [10](10-arvores-random-forest.md): até aqui sempre havia $Y$ (T3).
 A
-[Aula 12](../materiais-aulas/Aula%2012%20-%20Agrupamento%20e%20Componentes%20Principais.PDF)
+[Aula 12](../../conteudos/conteudos-aulas/Aula%2012%20-%20Agrupamento%20e%20Componentes%20Principais.PDF)
 abre o **não supervisionado**: só os preditores - grupos e direções que
 resumem colunas.
 
-Script: [`11-agrupamento-pca.R`](../estrutura/codigos/11-agrupamento-pca.R).
-Números: [`11-numeros.txt`](../estrutura/codigos/11-numeros.txt).
+Script: [`11-agrupamento-pca.R`](../../estrutura/codigos/11-agrupamento-pca.R).
+Números: [`11-numeros.txt`](../../estrutura/codigos/11-numeros.txt).
 Pacotes: só R base (`data.table` na leitura; `kmeans`, `hclust`, `prcomp`)
 mais a função `silhueta()` do slide da aula.
 

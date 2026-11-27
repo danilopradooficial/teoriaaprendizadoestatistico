@@ -1,14 +1,14 @@
-# Atividade 04 - Regressão logística
+﻿# Atividade 04 - Regressão logística
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 05**
 
 Continua a [03a](03a-regressao-linear-t3.md) e a [03b](03b-previsao-fila-t3.md):
 as **mesmas duas perguntas**, agora com resposta **sim ou não**
 (probabilidade), como pede a
-[Aula 05](../materiais-aulas/Aula%2005%20-%20Classificação%20e%20Regressão%20Logística.PDF).
+[Aula 05](../../conteudos/conteudos-aulas/Aula%2005%20-%20Classificação%20e%20Regressão%20Logística.PDF).
 
-Script: [`04-regressao-logistica.R`](../estrutura/codigos/04-regressao-logistica.R).
-Números: [`04-numeros.txt`](../estrutura/codigos/04-numeros.txt).
+Script: [`04-regressao-logistica.R`](../../estrutura/codigos/04-regressao-logistica.R).
+Números: [`04-numeros.txt`](../../estrutura/codigos/04-numeros.txt).
 
 ---
 

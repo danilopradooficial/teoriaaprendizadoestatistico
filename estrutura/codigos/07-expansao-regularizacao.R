@@ -1,4 +1,4 @@
-# Atividade 07 - Expansao e regularizacao (Aula 08)
+﻿# Atividade 07 - Expansao e regularizacao (Aula 08)
 # Na raiz: Rscript estrutura/codigos/07-expansao-regularizacao.R
 
 user.lib <- file.path(Sys.getenv("USERPROFILE"), "Documents", "R", "win-library", "4.6")
@@ -21,7 +21,7 @@ root <- if (file.exists(file.path("estrutura", "dataset"))) {
 }
 setwd(root)
 
-out.dir <- file.path("consolidados", "graficos", "07")
+out.dir <- file.path("consolidados", "consolidados-aulas", "graficos", "07")
 dir.create(out.dir, recursive = TRUE, showWarnings = FALSE)
 
 salvar <- function(nome, expr, w = 1000, h = 1000, mar = c(4.5, 4.5, 3.2, 1.2)) {

@@ -14,7 +14,9 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent / "apresentacao-final-shannon.pptx"
-GRAF = ROOT / "consolidados-aulas" / "graficos"
+GRAF = ROOT / "consolidados" / "consolidados-aulas" / "graficos"
+REPO_URL = "https://github.com/danilopradooficial/teoriaaprendizadoestatistico"
+QR_PATH = Path(__file__).resolve().parent / "qr-repositorio.png"
 
 # Paleta moderna (porto, sem roxo)
 NAVY = RGBColor(0x0A, 0x2E, 0x42)
@@ -740,16 +742,45 @@ def build():
     s = blank(prs)
     bg(s, NAVY)
     rect(s, 0, Inches(5.8), W, Inches(1.7), TEAL)
-    txt(s, Inches(0.8), Inches(2.2), Inches(11.7), Inches(1), ["Obrigado"], size=54, bold=True, color=BRANCO, align=PP_ALIGN.CENTER, after=0)
+    # texto à esquerda; QR do repositório à direita
+    txt(s, Inches(0.7), Inches(1.6), Inches(8.2), Inches(1), ["Obrigado"], size=54, bold=True, color=BRANCO, after=0)
+    txt(s, Inches(0.7), Inches(2.85), Inches(8.2), Inches(0.5), ["Perguntas?"], size=22, color=NEVOA, after=0)
     txt(
         s,
-        Inches(0.8),
-        Inches(3.4),
-        Inches(11.7),
-        Inches(1.2),
-        ["Perguntas?  ·  teoriaaprendizadoestatistico"],
-        size=20,
+        Inches(0.7),
+        Inches(3.55),
+        Inches(8.2),
+        Inches(0.5),
+        ["github.com/danilopradooficial/teoriaaprendizadoestatistico"],
+        size=15,
+        bold=True,
+        color=LARANJA,
+        after=0,
+    )
+    txt(
+        s,
+        Inches(0.7),
+        Inches(4.2),
+        Inches(8.2),
+        Inches(0.45),
+        ["Aponte a câmera para o QR e abra o repositório"],
+        size=14,
         color=NEVOA,
+        after=0,
+    )
+    qr_file = ensure_qr(REPO_URL, QR_PATH)
+    round_rect(s, Inches(9.55), Inches(1.55), Inches(3.15), Inches(3.55), BRANCO)
+    s.shapes.add_picture(str(qr_file), Inches(9.75), Inches(1.75), Inches(2.75), Inches(2.75))
+    txt(
+        s,
+        Inches(9.55),
+        Inches(4.6),
+        Inches(3.15),
+        Inches(0.35),
+        ["QR do GitHub"],
+        size=12,
+        bold=True,
+        color=NAVY,
         align=PP_ALIGN.CENTER,
         after=0,
     )
@@ -770,6 +801,16 @@ def build():
     prs.save(OUT)
     print(f"OK -> {OUT}")
     print(f"slides = {len(prs.slides)}")
+
+
+def ensure_qr(url: str, path: Path) -> Path:
+    """Gera PNG do QR code apontando para o repositório."""
+    import qrcode
+
+    img = qrcode.make(url, border=2)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
+    return path
 
 
 if __name__ == "__main__":

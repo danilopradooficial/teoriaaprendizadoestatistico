@@ -1,15 +1,15 @@
-# Atividade 07 - Expansão e regularização
+﻿# Atividade 07 - Expansão e regularização
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 08**
 
 Continua a [06](06-metodos-reamostragem.md): a CV já mede excesso de
 flexibilidade. Aqui a
-[Aula 08](../materiais-aulas/Aula%2008%20-%20Expansão%20e%20Regularização.PDF)
+[Aula 08](../../conteudos/conteudos-aulas/Aula%2008%20-%20Expansão%20e%20Regularização.PDF)
 traz o **acelerador** (expansão de atributos) e o **freio** (Ridge, Lasso,
 Elastic Net).
 
-Script: [`07-expansao-regularizacao.R`](../estrutura/codigos/07-expansao-regularizacao.R).
-Números: [`07-numeros.txt`](../estrutura/codigos/07-numeros.txt).
+Script: [`07-expansao-regularizacao.R`](../../estrutura/codigos/07-expansao-regularizacao.R).
+Números: [`07-numeros.txt`](../../estrutura/codigos/07-numeros.txt).
 Pacote novo: `glmnet` (além de `data.table` na leitura).
 
 ---

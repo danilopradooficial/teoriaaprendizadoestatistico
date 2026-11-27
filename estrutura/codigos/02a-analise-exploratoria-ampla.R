@@ -1,7 +1,7 @@
-# Graficos da exploracao AMPLA (Atividade 02A).
+﻿# Graficos da exploracao AMPLA (Atividade 02A).
 # Na raiz:
 #   Rscript estrutura/codigos/02a-analise-exploratoria-ampla.R
-# PNGs em consolidados/graficos/02a/
+# PNGs em consolidados/consolidados-aulas/graficos/02a/
 
 user_lib <- file.path(Sys.getenv("USERPROFILE"), "Documents", "R", "win-library", "4.6")
 dir.create(user_lib, recursive = TRUE, showWarnings = FALSE)
@@ -20,7 +20,7 @@ root <- if (file.exists(file.path("estrutura", "dataset"))) {
 }
 setwd(root)
 
-out_dir <- file.path("consolidados", "graficos", "02a")
+out_dir <- file.path("consolidados", "consolidados-aulas", "graficos", "02a")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # remove PNGs antigos da galeria 03-12 (nomes antigos e novos)

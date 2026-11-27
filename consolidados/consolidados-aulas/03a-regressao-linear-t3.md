@@ -1,4 +1,4 @@
-# Atividade 03a - Regressão linear de T3
+﻿# Atividade 03a - Regressão linear de T3
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 04**
 
@@ -7,8 +7,8 @@ Continua a Análise Exploratória segmentada em Santos:
 
 Pergunta: dá para estimar T3 olhando a tonelagem e o TEU da escala?
 
-Script: [`03a-regressao-linear-t3.R`](../estrutura/codigos/03a-regressao-linear-t3.R).
-Números: [`03a-numeros.txt`](../estrutura/codigos/03a-numeros.txt).
+Script: [`03a-regressao-linear-t3.R`](../../estrutura/codigos/03a-regressao-linear-t3.R).
+Números: [`03a-numeros.txt`](../../estrutura/codigos/03a-numeros.txt).
 Pacote da aula: base (`lm`, `summary`, `plot`, `predict`, `cor`);
 `data.table` só na leitura.
 

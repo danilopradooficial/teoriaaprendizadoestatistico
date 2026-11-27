@@ -1,16 +1,16 @@
-# Atividade 08 - Métodos de suavização
+﻿# Atividade 08 - Métodos de suavização
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 09**
 
 Continua a [07](07-expansao-regularizacao.md): até aqui todo modelo tinha
 forma escolhida de antemão (reta, polinômio, logística) e aprendemos a
 avaliá-lo (05, 06) e a freá-lo (07). A
-[Aula 09](../materiais-aulas/Aula%2009%20-%20Métodos%20de%20Suavização.PDF)
+[Aula 09](../../conteudos/conteudos-aulas/Aula%2009%20-%20Métodos%20de%20Suavização.PDF)
 vira a chave: modelos que **não supõem forma** e decidem olhando só a
 vizinhança do ponto.
 
-Script: [`08-metodos-suavizacao.R`](../estrutura/codigos/08-metodos-suavizacao.R).
-Números: [`08-numeros.txt`](../estrutura/codigos/08-numeros.txt).
+Script: [`08-metodos-suavizacao.R`](../../estrutura/codigos/08-metodos-suavizacao.R).
+Números: [`08-numeros.txt`](../../estrutura/codigos/08-numeros.txt).
 Pacotes: só R base (`data.table` na leitura). KNN e kernel escritos à mão,
 como na aula; `loess` e `smooth.spline` do R base.
 

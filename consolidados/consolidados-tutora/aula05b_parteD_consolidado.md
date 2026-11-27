@@ -1,4 +1,4 @@
-# Consolidado - Teoria do Aprendizado Estatístico - Aula 05b - Parte D - 2026-10-26
+﻿# Consolidado - Teoria do Aprendizado Estatístico - Aula 05b - Parte D - 2026-10-26
 *guia versão 1 · tutora: Cursor / Composer · sessão de grupo*
 **Grupo:** Team Shannon · **presentes:** Adriane, Danilo, Victória · **digitou:** M7: Danilo · M8: Adriane · M9: Victória
 
@@ -15,4 +15,4 @@ Decisões saíram do grupo: T3 da Entrega 1 não é contagem, então agregaram e
 ## 3. Observações para a frente
 - **Para o trabalho:** a contagem é pergunta auxiliar (volume de escalas por mês/navegação). A ficha da Entrega 1 (T3 em horas, RMSE) **não muda** sem conversar com o professor
 - **Perguntas guardadas:** vale offset com dias do mês? - se o professor pedir refino
-- **Produzido:** `estrutura/codigos/aula05b-poisson.R` e placar 167,7 / 15,4 / 18,3
+- **Produzido:** `estrutura/codigos/05b-poisson.R` e placar 167,7 / 15,4 / 18,3

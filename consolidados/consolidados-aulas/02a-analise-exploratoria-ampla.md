@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # Atividade 02a - Análise exploratória ampla (completa)
 
@@ -54,8 +54,8 @@ Antes de qualquer modelo (\(Y = f(X)+\varepsilon\)):
 
 ## Material de referência
 
-- [Aula 03 - Análise Exploratória e Variáveis Aleatórias](../materiais-aulas/Aula%2003%20-%20Análise%20Exploratória%20e%20Variáveis%20Aleatórias.PDF)
-- [Aula 02 - Dados e Variáveis](../materiais-aulas/Aula%2002%20-%20Dados%20e%20Variáveis.PDF)
+- [Aula 03 - Análise Exploratória e Variáveis Aleatórias](../../conteudos/conteudos-aulas/Aula%2003%20-%20Análise%20Exploratória%20e%20Variáveis%20Aleatórias.PDF)
+- [Aula 02 - Dados e Variáveis](../../conteudos/conteudos-aulas/Aula%2002%20-%20Dados%20e%20Variáveis.PDF)
 - [Dicionário de variáveis](01-dicionario-variaveis.md)
 - [README da disciplina](../readme.md)
 
@@ -435,7 +435,7 @@ Números obtidos em R (`summary` / `sd`):
 | Desvio padrão | 35,43 |
 | Média / mediana | ≈ 2,73 |
 
-Figuras geradas em R (`par(pty = "s")`): PNGs na pasta [`graficos/02a/`](graficos/02a/); script [`02a-analise-exploratoria-ampla.R`](../estrutura/codigos/02a-analise-exploratoria-ampla.R).
+Figuras geradas em R (`par(pty = "s")`): PNGs na pasta [`graficos/02a/`](graficos/02a/); script [`02a-analise-exploratoria-ampla.R`](../../estrutura/codigos/02a-analise-exploratoria-ampla.R).
 
 Não faça histograma de `CDTUP` nem boxplot de IMO (Aula 02: código não é número).
 

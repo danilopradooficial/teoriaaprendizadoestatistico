@@ -1,4 +1,4 @@
-# Atividade 03 - Prever T3 para navios em T1 / T2 (mesmo modelo da regressao)
+﻿# Atividade 03 - Prever T3 para navios em T1 / T2 (mesmo modelo da regressao)
 # Na raiz: Rscript estrutura/codigos/03b-previsao-fila-t3.R
 
 user_lib <- file.path(Sys.getenv("USERPROFILE"), "Documents", "R", "win-library", "4.6")
@@ -18,7 +18,7 @@ root <- if (file.exists(file.path("estrutura", "dataset"))) {
 }
 setwd(root)
 
-out_dir <- file.path("consolidados", "graficos", "03b")
+out_dir <- file.path("consolidados", "consolidados-aulas", "graficos", "03b")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 salvar <- function(nome, expr, mar = c(4.5, 4.5, 3.2, 1.2), w = 1000, h = 1000) {

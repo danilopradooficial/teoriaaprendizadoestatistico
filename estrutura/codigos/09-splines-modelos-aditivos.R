@@ -1,4 +1,4 @@
-# Atividade 09 - Splines e modelos aditivos (Aula 10)
+﻿# Atividade 09 - Splines e modelos aditivos (Aula 10)
 # Na raiz: Rscript estrutura/codigos/09-splines-modelos-aditivos.R
 
 user.lib <- file.path(Sys.getenv("USERPROFILE"), "Documents", "R", "win-library", "4.6")
@@ -22,7 +22,7 @@ root <- if (file.exists(file.path("estrutura", "dataset"))) {
 }
 setwd(root)
 
-out.dir <- file.path("consolidados", "graficos", "09")
+out.dir <- file.path("consolidados", "consolidados-aulas", "graficos", "09")
 dir.create(out.dir, recursive = TRUE, showWarnings = FALSE)
 
 salvar <- function(nome, expr, w = 1000, h = 1000, mar = c(4.5, 4.5, 3.2, 1.2)) {

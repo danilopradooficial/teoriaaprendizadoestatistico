@@ -36,8 +36,8 @@
 \newcommand{\aviso}[1]{\par\noindent\fcolorbox{red}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
   \color{red}\small\textbf{Atenção:} #1}}\par\smallskip}
 
-% gráficos da EDA (consolidados-aulas), relativos a este .Rnw
-\newcommand{\graf}[1]{../../../consolidados-aulas/graficos/#1}
+% gráficos da EDA (consolidados/consolidados-aulas), relativos a este .Rnw
+\newcommand{\graf}[1]{../../../consolidados/consolidados-aulas/graficos/#1}
 
 % ----------------------------------------------------------
 % IDENTIFICAÇÃO

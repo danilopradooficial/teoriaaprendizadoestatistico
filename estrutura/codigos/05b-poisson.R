@@ -1,5 +1,5 @@
-# Aula 05b Parte D - Poisson no banco do grupo (Santos)
-# Na raiz: Rscript estrutura/codigos/aula05b-poisson.R
+﻿# Aula 05b Parte D - Poisson no banco do grupo (Santos)
+# Na raiz: Rscript estrutura/codigos/05b-poisson.R
 # Contagem: escalas Santos 2024 x mes x navegacao (caso 2 do guia)
 
 user.lib <- file.path(Sys.getenv("USERPROFILE"), "Documents", "R", "win-library", "4.6")

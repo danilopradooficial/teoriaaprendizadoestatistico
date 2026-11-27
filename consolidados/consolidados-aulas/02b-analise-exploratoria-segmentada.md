@@ -1,4 +1,4 @@
-# Atividade 02b - Análise exploratória segmentada (entrega)
+﻿# Atividade 02b - Análise exploratória segmentada (entrega)
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara**
 
@@ -42,11 +42,11 @@ Isso importa antes de qualquer regressão (Atividade 03).
 - \(n = 5.739\) escalas com tempo de operação (T3) preenchido
 
 Leitura em R: `sep = ";"`, `dec = ","`. Script dos graficos:
-[`02b-analise-exploratoria-segmentada.R`](../estrutura/codigos/02b-analise-exploratoria-segmentada.R).
-Números: [`02b-numeros.txt`](../estrutura/codigos/02b-numeros.txt).
+[`02b-analise-exploratoria-segmentada.R`](../../estrutura/codigos/02b-analise-exploratoria-segmentada.R).
+Números: [`02b-numeros.txt`](../../estrutura/codigos/02b-numeros.txt).
 
 Material da aula:
-[Aula 03](../materiais-aulas/Aula%2003%20-%20Análise%20Exploratória%20e%20Variáveis%20Aleatórias.PDF).
+[Aula 03](../../conteudos/conteudos-aulas/Aula%2003%20-%20Análise%20Exploratória%20e%20Variáveis%20Aleatórias.PDF).
 
 ---
 

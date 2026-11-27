@@ -1,15 +1,15 @@
-# Atividade 09 - Splines e modelos aditivos
+﻿# Atividade 09 - Splines e modelos aditivos
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 10**
 
 Continua a [08](08-metodos-suavizacao.md): KNN e kernel decidem localmente,
 mas achatam nas pontas e sofrem a maldição da dimensionalidade. A
-[Aula 10](../materiais-aulas/Aula%2010%20-%20Splines%20e%20Modelos%20Aditivos.PDF)
+[Aula 10](../../conteudos/conteudos-aulas/Aula%2010%20-%20Splines%20e%20Modelos%20Aditivos.PDF)
 responde com **pedaços emendados** (splines) e com a soma de curvas
 suaves (GAM).
 
-Script: [`09-splines-modelos-aditivos.R`](../estrutura/codigos/09-splines-modelos-aditivos.R).
-Números: [`09-numeros.txt`](../estrutura/codigos/09-numeros.txt).
+Script: [`09-splines-modelos-aditivos.R`](../../estrutura/codigos/09-splines-modelos-aditivos.R).
+Números: [`09-numeros.txt`](../../estrutura/codigos/09-numeros.txt).
 Pacotes: R base (`data.table` na leitura, `splines` com `ns`/`bs`,
 `smooth.spline`) e `mgcv` para o GAM, como pede o laboratório da aula
 (exceção no mesmo espírito do `glmnet` na 07).

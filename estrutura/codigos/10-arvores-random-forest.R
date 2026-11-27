@@ -1,4 +1,4 @@
-# Atividade 10 - Arvores de decisao e random forest (Aula 11)
+﻿# Atividade 10 - Arvores de decisao e random forest (Aula 11)
 # Na raiz: Rscript estrutura/codigos/10-arvores-random-forest.R
 
 user.lib <- file.path(Sys.getenv("USERPROFILE"), "Documents", "R", "win-library", "4.6")
@@ -22,7 +22,7 @@ root <- if (file.exists(file.path("estrutura", "dataset"))) {
 }
 setwd(root)
 
-out.dir <- file.path("consolidados-aulas", "graficos", "10")
+out.dir <- file.path("consolidados", "consolidados-aulas", "graficos", "10")
 dir.create(out.dir, recursive = TRUE, showWarnings = FALSE)
 
 salvar <- function(nome, expr, w = 1000, h = 1000, mar = c(4.5, 4.5, 3.2, 1.2)) {

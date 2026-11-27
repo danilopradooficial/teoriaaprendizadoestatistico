@@ -1,4 +1,4 @@
-# Atividade 03 - Regressao linear T3 ~ tonelagem + TEU (Aula 04)
+﻿# Atividade 03 - Regressao linear T3 ~ tonelagem + TEU (Aula 04)
 # Na raiz: Rscript estrutura/codigos/03a-regressao-linear-t3.R
 
 user_lib <- file.path(Sys.getenv("USERPROFILE"), "Documents", "R", "win-library", "4.6")
@@ -18,7 +18,7 @@ root <- if (file.exists(file.path("estrutura", "dataset"))) {
 }
 setwd(root)
 
-out_dir <- file.path("consolidados", "graficos", "03a")
+out_dir <- file.path("consolidados", "consolidados-aulas", "graficos", "03a")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 salvar <- function(nome, expr, mar = c(4.5, 4.5, 3.2, 1.2)) {

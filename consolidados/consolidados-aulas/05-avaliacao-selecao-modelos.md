@@ -1,14 +1,14 @@
-# Atividade 05 - Avaliação e seleção de modelos
+﻿# Atividade 05 - Avaliação e seleção de modelos
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 06**
 
 Continua a [03a](03a-regressao-linear-t3.md): já ajustamos dois `lm` de T3.
 Agora a pergunta da
-[Aula 06](../materiais-aulas/Aula%2006%20-%20Avaliação%20e%20Seleção%20de%20Modelos.PDF)
+[Aula 06](../../conteudos/conteudos-aulas/Aula%2006%20-%20Avaliação%20e%20Seleção%20de%20Modelos.PDF)
 é: **qual candidato generaliza melhor?**
 
-Script: [`05-avaliacao-selecao-modelos.R`](../estrutura/codigos/05-avaliacao-selecao-modelos.R).
-Números: [`05-numeros.txt`](../estrutura/codigos/05-numeros.txt).
+Script: [`05-avaliacao-selecao-modelos.R`](../../estrutura/codigos/05-avaliacao-selecao-modelos.R).
+Números: [`05-numeros.txt`](../../estrutura/codigos/05-numeros.txt).
 
 ---
 

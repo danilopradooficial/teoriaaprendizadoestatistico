@@ -1,15 +1,15 @@
-# Atividade 06 - Métodos de reamostragem
+﻿# Atividade 06 - Métodos de reamostragem
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 07**
 
 Continua a [05](05-avaliacao-selecao-modelos.md): lá uma divisão 70/30
 escolheu o modelo. Aqui a
-[Aula 07](../materiais-aulas/Aula%2007%20-%20Métodos%20de%20Reamostragem.PDF)
+[Aula 07](../../conteudos/conteudos-aulas/Aula%2007%20-%20Métodos%20de%20Reamostragem.PDF)
 troca a divisão única por **validação cruzada** e qualifica um
 coeficiente com **bootstrap**.
 
-Script: [`06-metodos-reamostragem.R`](../estrutura/codigos/06-metodos-reamostragem.R).
-Números: [`06-numeros.txt`](../estrutura/codigos/06-numeros.txt).
+Script: [`06-metodos-reamostragem.R`](../../estrutura/codigos/06-metodos-reamostragem.R).
+Números: [`06-numeros.txt`](../../estrutura/codigos/06-numeros.txt).
 
 ---
 

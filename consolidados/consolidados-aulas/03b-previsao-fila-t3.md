@@ -1,4 +1,4 @@
-# Atividade 03b - Previsão de T3 na fila
+﻿# Atividade 03b - Previsão de T3 na fila
 
 **Team Shannon · Teoria do Aprendizado Estatístico · Fatec Rubens Lara · Aula 04**
 
@@ -8,8 +8,8 @@ Continua a regressão de T3:
 Pergunta: navio ainda em T1 (fila) ou T2 (berço), dá para antecipar T3
 só com peso e TEU?
 
-Script: [`03b-previsao-fila-t3.R`](../estrutura/codigos/03b-previsao-fila-t3.R).
-Números: [`03b-numeros.txt`](../estrutura/codigos/03b-numeros.txt).
+Script: [`03b-previsao-fila-t3.R`](../../estrutura/codigos/03b-previsao-fila-t3.R).
+Números: [`03b-numeros.txt`](../../estrutura/codigos/03b-numeros.txt).
 
 Na chegada ao porto costuma-se saber peso e TEU, mas ainda não se sabe T3.
 Aqui reaplicamos a mesma reta da 03a. T1 e T2 não entram na fórmula. Só

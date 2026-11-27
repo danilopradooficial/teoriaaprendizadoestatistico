@@ -1,4 +1,4 @@
-# Atividade 05 - Avaliacao e selecao de modelos (Aula 06)
+﻿# Atividade 05 - Avaliacao e selecao de modelos (Aula 06)
 # Na raiz: Rscript estrutura/codigos/05-avaliacao-selecao-modelos.R
 
 user.lib <- file.path(Sys.getenv("USERPROFILE"), "Documents", "R", "win-library", "4.6")
@@ -18,7 +18,7 @@ root <- if (file.exists(file.path("estrutura", "dataset"))) {
 }
 setwd(root)
 
-out.dir <- file.path("consolidados", "graficos", "05")
+out.dir <- file.path("consolidados", "consolidados-aulas", "graficos", "05")
 dir.create(out.dir, recursive = TRUE, showWarnings = FALSE)
 
 salvar <- function(nome, expr, w = 1000, h = 1000, mar = c(4.5, 4.5, 3.2, 1.2)) {

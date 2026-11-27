@@ -89,38 +89,34 @@ nas atividades desta turma.
 .
 ├── README.md
 ├── estrutura/
-│   ├── dataset/                  # ANTAQ local - fora do Git
-│   └── codigos/                  # todos os scripts .R
-│       ├── 01-dicionario-variaveis.R
-│       ├── ...
-│       ├── 09-splines-modelos-aditivos.R
-│       ├── 10-arvores-random-forest.R
-│       ├── 11-agrupamento-pca.R
-│       └── aula05b-poisson.R
-├── consolidados-aulas/           # relatórios técnicos + graficos/
-├── consolidados-tutora/          # diários Colab (teoria + Parte D)
-├── materiais-tutora/             # GUIA_ESTUDO_*.md
+│   ├── dataset/                      # ANTAQ local - fora do Git
+│   └── codigos/                      # scripts .R das atividades
+├── consolidados/
+│   ├── consolidados-aulas/           # relatórios .md + graficos/
+│   └── consolidados-tutora/          # diários Colab (teoria + Parte D)
+├── conteudos/
+│   ├── conteudos-aulas/              # PDFs das aulas
+│   └── conteudos-tutora/             # GUIA_ESTUDO_*.md
 ├── entregas/
-│   ├── entrega-1-parcial/        # Entrega 1 (pergunta + lm)
+│   ├── entrega-1-parcial/            # Entrega 1 (pergunta + lm)
 │   └── entrega-2-final/
-│       ├── artigo-final/         # Rnw + PDF (9 p., RF)
-│       ├── apresentacao-final/   # PDF/PPTX (28 slides) + gerador
-│       └── modelo-professor/     # template abnTeX2
-├── materiais-aulas/
-└── to-delete-trash/
+│       ├── artigo-final/             # Rnw + PDF (9 p., RF)
+│       ├── apresentacao-final/       # PDF/PPTX (28 slides) + gerador
+│       └── modelo-professor/         # template abnTeX2
+└── .to-delete-trash/                 # layout antigo
 ```
 
 | Pasta | Conteúdo |
 |---|---|
 | `estrutura/dataset` | Microdados ANTAQ (local, fora do Git) |
 | `estrutura/codigos` | Códigos R das atividades e da Parte D da tutora |
-| `consolidados-aulas` | Relatórios técnicos das atividades (grupo) |
-| `consolidados-tutora` | Diários Colab: teoria (Danilo) + Parte D (grupo) |
-| `materiais-tutora` | Guias `GUIA_ESTUDO_*.md` |
+| `consolidados/consolidados-aulas` | Relatórios técnicos das atividades + gráficos |
+| `consolidados/consolidados-tutora` | Diários Colab: teoria (Danilo) + Parte D (grupo) |
+| `conteudos/conteudos-aulas` | PDFs das aulas |
+| `conteudos/conteudos-tutora` | Guias `GUIA_ESTUDO_*.md` |
 | `entregas/entrega-1-parcial` | Entrega 1: pergunta e `lm` |
 | `entregas/entrega-2-final` | Artigo acadêmico (RF) + apresentação final |
-| `materiais-aulas` | Slides/PDFs das aulas |
-| `to-delete-trash` | Layout antigo |
+| `.to-delete-trash` | Layout antigo |
 
 ---
 
@@ -128,20 +124,20 @@ nas atividades desta turma.
 
 | # | Entrega (atividade) | Script | Tutora (teoria) | Tutora (Parte D) | Aula |
 |---|---|---|---|---|---|
-| 01 | [01-dicionario-variaveis.md](consolidados-aulas/01-dicionario-variaveis.md) | `01-dicionario-variaveis.R` | - | - | Aula 02 |
-| 02a | [02a-analise-exploratoria-ampla.md](consolidados-aulas/02a-analise-exploratoria-ampla.md) | `02a-analise-exploratoria-ampla.R` | - | - | Aula 03 |
-| 02b | [02b-analise-exploratoria-segmentada.md](consolidados-aulas/02b-analise-exploratoria-segmentada.md) | `02b-analise-exploratoria-segmentada.R` | - | - | Aula 03 |
-| 03a | [03a-regressao-linear-t3.md](consolidados-aulas/03a-regressao-linear-t3.md) | `03a-regressao-linear-t3.R` | - | - | Aula 04 |
-| 03b | [03b-previsao-fila-t3.md](consolidados-aulas/03b-previsao-fila-t3.md) | `03b-previsao-fila-t3.R` | - | - | Aula 04 |
-| 04 | [04-regressao-logistica.md](consolidados-aulas/04-regressao-logistica.md) | `04-regressao-logistica.R` | - | - | Aula 05 |
-| 05b | - | `aula05b-poisson.R` | [aula05b_consolidado.md](consolidados-tutora/aula05b_consolidado.md) | [aula05b_parteD_consolidado.md](consolidados-tutora/aula05b_parteD_consolidado.md) | Aula 05b |
-| 05 | [05-avaliacao-selecao-modelos.md](consolidados-aulas/05-avaliacao-selecao-modelos.md) | `05-avaliacao-selecao-modelos.R` | - | - | Aula 06 |
-| 06 | [06-metodos-reamostragem.md](consolidados-aulas/06-metodos-reamostragem.md) | `06-metodos-reamostragem.R` | - | - | Aula 07 |
-| 07 | [07-expansao-regularizacao.md](consolidados-aulas/07-expansao-regularizacao.md) | `07-expansao-regularizacao.R` | - | - | Aula 08 |
-| 08 | [08-metodos-suavizacao.md](consolidados-aulas/08-metodos-suavizacao.md) | `08-metodos-suavizacao.R` | - | - | Aula 09 |
-| 09 | [09-splines-modelos-aditivos.md](consolidados-aulas/09-splines-modelos-aditivos.md) | `09-splines-modelos-aditivos.R` | - | - | Aula 10 |
-| 10 | [10-arvores-random-forest.md](consolidados-aulas/10-arvores-random-forest.md) | `10-arvores-random-forest.R` | - | - | Aula 11 |
-| 11 | [11-agrupamento-pca.md](consolidados-aulas/11-agrupamento-pca.md) | `11-agrupamento-pca.R` | - | - | Aula 12 |
+| 01 | [01-dicionario-variaveis.md](consolidados/consolidados-aulas/01-dicionario-variaveis.md) | `01-dicionario-variaveis.R` | - | - | Aula 02 |
+| 02a | [02a-analise-exploratoria-ampla.md](consolidados/consolidados-aulas/02a-analise-exploratoria-ampla.md) | `02a-analise-exploratoria-ampla.R` | - | - | Aula 03 |
+| 02b | [02b-analise-exploratoria-segmentada.md](consolidados/consolidados-aulas/02b-analise-exploratoria-segmentada.md) | `02b-analise-exploratoria-segmentada.R` | - | - | Aula 03 |
+| 03a | [03a-regressao-linear-t3.md](consolidados/consolidados-aulas/03a-regressao-linear-t3.md) | `03a-regressao-linear-t3.R` | - | - | Aula 04 |
+| 03b | [03b-previsao-fila-t3.md](consolidados/consolidados-aulas/03b-previsao-fila-t3.md) | `03b-previsao-fila-t3.R` | - | - | Aula 04 |
+| 04 | [04-regressao-logistica.md](consolidados/consolidados-aulas/04-regressao-logistica.md) | `04-regressao-logistica.R` | - | - | Aula 05 |
+| 05b | - | `05b-poisson.R` | [aula05b_consolidado.md](consolidados/consolidados-tutora/aula05b_consolidado.md) | [aula05b_parteD_consolidado.md](consolidados/consolidados-tutora/aula05b_parteD_consolidado.md) | Aula 05b |
+| 05 | [05-avaliacao-selecao-modelos.md](consolidados/consolidados-aulas/05-avaliacao-selecao-modelos.md) | `05-avaliacao-selecao-modelos.R` | - | - | Aula 06 |
+| 06 | [06-metodos-reamostragem.md](consolidados/consolidados-aulas/06-metodos-reamostragem.md) | `06-metodos-reamostragem.R` | - | - | Aula 07 |
+| 07 | [07-expansao-regularizacao.md](consolidados/consolidados-aulas/07-expansao-regularizacao.md) | `07-expansao-regularizacao.R` | - | - | Aula 08 |
+| 08 | [08-metodos-suavizacao.md](consolidados/consolidados-aulas/08-metodos-suavizacao.md) | `08-metodos-suavizacao.R` | - | - | Aula 09 |
+| 09 | [09-splines-modelos-aditivos.md](consolidados/consolidados-aulas/09-splines-modelos-aditivos.md) | `09-splines-modelos-aditivos.R` | - | - | Aula 10 |
+| 10 | [10-arvores-random-forest.md](consolidados/consolidados-aulas/10-arvores-random-forest.md) | `10-arvores-random-forest.R` | - | - | Aula 11 |
+| 11 | [11-agrupamento-pca.md](consolidados/consolidados-aulas/11-agrupamento-pca.md) | `11-agrupamento-pca.R` | - | - | Aula 12 |
 
 Funil: dicionário → EDA → T3 → CV/bootstrap → regularização → suavização → splines/GAM → árvores/RF → agrupamento/PCA.
 
@@ -161,7 +157,7 @@ Na raiz, com `estrutura/dataset` disponível:
 
 ```bash
 Rscript estrutura/codigos/01-dicionario-variaveis.R
-# ... até 11-agrupamento-pca.R e aula05b-poisson.R
+# ... até 11-agrupamento-pca.R e 05b-poisson.R
 ```
 
 Entrega 1:
@@ -186,5 +182,5 @@ Apresentação:
 python entregas/entrega-2-final/apresentacao-final/gerar-apresentacao.py
 ```
 
-Os scripts leem `estrutura/dataset` e gravam PNGs em `consolidados-aulas/graficos/`.
-Guias Colab: [`materiais-tutora/`](materiais-tutora/) · diários: [`consolidados-tutora/`](consolidados-tutora/).
+Os scripts leem `estrutura/dataset` e gravam PNGs em `consolidados/consolidados-aulas/graficos/`.
+Guias Colab: [`conteudos/conteudos-tutora/`](conteudos/conteudos-tutora/) · diários: [`consolidados/consolidados-tutora/`](consolidados/consolidados-tutora/).

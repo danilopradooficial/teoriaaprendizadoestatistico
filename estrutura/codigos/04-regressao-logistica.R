@@ -1,4 +1,4 @@
-# Atividade 04 - Regressao logistica (Aula 05)
+﻿# Atividade 04 - Regressao logistica (Aula 05)
 # Continua o funil da Atividade 03: Y binario derivado de T3.
 # Na raiz: Rscript estrutura/codigos/04-regressao-logistica.R
 
@@ -19,7 +19,7 @@ root <- if (file.exists(file.path("estrutura", "dataset"))) {
 }
 setwd(root)
 
-out_dir <- file.path("consolidados", "graficos", "04")
+out_dir <- file.path("consolidados", "consolidados-aulas", "graficos", "04")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 salvar <- function(nome, expr, w = 1000, h = 1000, mar = c(4.5, 4.5, 3.2, 1.2)) {
